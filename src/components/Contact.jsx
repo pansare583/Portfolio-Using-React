@@ -57,7 +57,7 @@ const Contact = () => {
                 </motion.div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                    
+
                     {/* Contact Info */}
                     <div className="lg:col-span-5 space-y-8">
                         <div className="grid grid-cols-1 gap-6">
@@ -105,51 +105,51 @@ const Contact = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-2">
                                     <label className="text-sm font-bold text-[#64748b] ml-1">Name</label>
-                                    <input 
-                                        name="name" 
-                                        type="text" 
-                                        placeholder="John Doe" 
-                                        required 
+                                    <input
+                                        name="name"
+                                        type="text"
+                                        placeholder="John Doe"
+                                        required
                                         className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white outline-none focus:border-primary-light focus:ring-4 focus:ring-primary-dark/10 transition-all duration-300"
                                     />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-sm font-bold text-[#64748b] ml-1">Email</label>
-                                    <input 
-                                        name="email" 
-                                        type="email" 
-                                        placeholder="john@example.com" 
-                                        required 
+                                    <input
+                                        name="email"
+                                        type="email"
+                                        placeholder="john@example.com"
+                                        required
                                         className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white outline-none focus:border-primary-light focus:ring-4 focus:ring-primary-dark/10 transition-all duration-300"
                                     />
                                 </div>
                             </div>
-                            
+
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-[#64748b] ml-1">Subject</label>
-                                <input 
-                                    name="title" 
-                                    type="text" 
-                                    placeholder="Project Inquiry" 
-                                    required 
+                                <input
+                                    name="title"
+                                    type="text"
+                                    placeholder="Project Inquiry"
+                                    required
                                     className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white outline-none focus:border-primary-light focus:ring-4 focus:ring-primary-dark/10 transition-all duration-300"
                                 />
                             </div>
 
                             <div className="space-y-2">
                                 <label className="text-sm font-bold text-[#64748b] ml-1">Message</label>
-                                <textarea 
-                                    name="message" 
-                                    rows="5" 
-                                    placeholder="Your message here..." 
-                                    required 
+                                <textarea
+                                    name="message"
+                                    rows="5"
+                                    placeholder="Your message here..."
+                                    required
                                     className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-white outline-none focus:border-primary-light focus:ring-4 focus:ring-primary-dark/10 transition-all duration-300 resize-none"
                                 ></textarea>
                             </div>
 
                             <AnimatePresence>
                                 {submitStatus === 'success' && (
-                                    <motion.div 
+                                    <motion.div
                                         initial={{ opacity: 0, height: 0 }}
                                         animate={{ opacity: 1, height: 'auto' }}
                                         exit={{ opacity: 0, height: 0 }}
@@ -159,7 +159,7 @@ const Contact = () => {
                                     </motion.div>
                                 )}
                                 {submitStatus === 'error' && (
-                                    <motion.div 
+                                    <motion.div
                                         initial={{ opacity: 0, height: 0 }}
                                         animate={{ opacity: 1, height: 'auto' }}
                                         exit={{ opacity: 0, height: 0 }}
@@ -170,8 +170,8 @@ const Contact = () => {
                                 )}
                             </AnimatePresence>
 
-                            <button 
-                                type="submit" 
+                            <button
+                                type="submit"
                                 disabled={isSubmitting}
                                 className="btn-primary w-full flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group"
                             >
@@ -179,7 +179,7 @@ const Contact = () => {
                                 <Send size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                             </button>
                         </form>
-                        
+
                         {/* Decorative background glow */}
                         <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-primary-dark/10 blur-[100px] -z-0"></div>
                     </motion.div>
