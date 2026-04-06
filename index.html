@@ -5,6 +5,37 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Priti Pansare | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                light: '#a855f7',
+                dark: '#6366f1',
+              },
+              secondary: {
+                light: '#ec4899',
+                dark: '#06b6d4',
+              },
+              navy: {
+                darkest: '#020617',
+                deep: '#0f172a',
+              }
+            },
+            borderRadius: {
+              '2xl': '16px',
+              '3xl': '24px',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              outfit: ['Outfit', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

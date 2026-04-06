@@ -4,93 +4,95 @@ import { Award, Trophy, User, Calendar, MapPin, Languages, Heart, Flag } from 'l
 
 const Info = () => {
     const certificates = [
-        'Introduction to Artificial Intelligence',
-        'Value Added Course in "Integration Framework" and "Cloud Computing"',
+        'Introduction to Artificial Intelligence (Certification)',
+        'Value Added Course: "Integration Framework" and "Cloud Computing"',
     ];
 
     const achievements = [
-        'Published Research Project on Traffic Prediction using machine learning.',
+        'Research Publication: Traffic Prediction using Machine Learning models.',
     ];
 
     const personalDetails = [
-        { icon: <Calendar size={18} />, label: 'Date of Birth', value: '6th March 2003' },
-        { icon: <Flag size={18} />, label: 'Nationality', value: 'Indian' },
-        { icon: <User size={18} />, label: 'Gender', value: 'Female' },
+        { icon: <Calendar size={18} />, label: 'Born', value: '6th March 2003' },
+        { icon: <Flag size={18} />, label: 'Citizenship', value: 'Indian' },
         { icon: <Languages size={18} />, label: 'Languages', value: 'English, Marathi, Hindi' },
-        { icon: <Heart size={18} />, label: 'Hobbies', value: 'Craft Designing, Cooking, Gardening' },
-        { icon: <MapPin size={18} />, label: 'Current Address', value: 'Tathawade, Pune, Maharastra, 411033' },
-        { icon: <MapPin size={18} />, label: 'Permanent Address', value: 'Wakadi, Tal.Rahata, Dist.A.Nagar, 413719' },
+        { icon: <Heart size={18} />, label: 'Passions', value: 'Graphic Design, Cooking, Robotics' },
+        { icon: <MapPin size={18} />, label: 'Location', value: 'Tathawade, Pune, MH' },
     ];
 
     return (
-        <section id="info" style={{ backgroundColor: 'rgba(255,255,255,0.01)' }}>
-            <div className="container">
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '3rem' }}>
+        <section id="info" className="py-24 relative bg-navy-darkest overflow-hidden">
+            <div className="section-container relative">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-                    {/* Certificates & Achievements */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+                    {/* Certs & Accomplishments */}
+                    <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8">
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0, x: -30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="glass-card"
-                            style={{ padding: '2rem' }}
+                            className="glass p-10 space-y-6 glass-hover"
                         >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-                                <Award className="gradient-text" size={28} />
-                                <h3 style={{ fontSize: '1.5rem' }}>Certificates</h3>
+                            <div className="flex items-center gap-4 text-white">
+                                <div className="p-3 bg-white/5 rounded-xl text-primary-light">
+                                    <Award size={28} />
+                                </div>
+                                <h3 className="text-2xl font-bold font-outfit">Certifications</h3>
                             </div>
-                            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                            <ul className="space-y-4">
                                 {certificates.map((cert, i) => (
-                                    <li key={i} style={{ display: 'flex', gap: '1rem', color: 'var(--text-muted)' }}>
-                                        <div style={{ minWidth: '8px', height: '8px', background: 'var(--primary)', borderRadius: '50%', marginTop: '6px' }}></div>
-                                        {cert}
+                                    <li key={i} className="flex gap-4 text-[#94a3b8] group">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-primary-light mt-2 group-hover:scale-150 transition-transform shadow-[0_0_10px_#818cf8]"></div>
+                                        <span className="text-sm font-medium">{cert}</span>
                                     </li>
                                 ))}
                             </ul>
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0, x: 30 }}
+                            whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
-                            className="glass-card"
-                            style={{ padding: '2rem' }}
+                            className="glass p-10 space-y-6 glass-hover"
                         >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-                                <Trophy className="gradient-text" size={28} />
-                                <h3 style={{ fontSize: '1.5rem' }}>Achievements</h3>
+                            <div className="flex items-center gap-4 text-white">
+                                <div className="p-3 bg-white/5 rounded-xl text-secondary-light">
+                                    <Trophy size={28} />
+                                </div>
+                                <h3 className="text-2xl font-bold font-outfit">Accomplishments</h3>
                             </div>
-                            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                            <ul className="space-y-4">
                                 {achievements.map((ach, i) => (
-                                    <li key={i} style={{ display: 'flex', gap: '1rem', color: 'var(--text-muted)' }}>
-                                        <div style={{ minWidth: '8px', height: '8px', background: 'var(--primary)', borderRadius: '50%', marginTop: '6px' }}></div>
-                                        {ach}
+                                    <li key={i} className="flex gap-4 text-[#94a3b8] group">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-secondary-light mt-2 group-hover:scale-150 transition-transform shadow-[0_0_10px_#a855f7]"></div>
+                                        <span className="text-sm font-medium">{ach}</span>
                                     </li>
                                 ))}
                             </ul>
                         </motion.div>
                     </div>
 
-                    {/* Personal Details */}
+                    {/* Personal Discovery Grid */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="glass-card"
-                        style={{ padding: '2rem' }}
+                        className="lg:col-span-12 glass p-10 space-y-10"
                     >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                            <User className="gradient-text" size={28} />
-                            <h3 style={{ fontSize: '1.5rem' }}>Personal Details</h3>
+                        <div className="flex items-center gap-4 text-white">
+                            <div className="p-3 bg-white/5 rounded-xl text-pink-400">
+                                <User size={28} />
+                            </div>
+                            <h3 className="text-2xl font-bold font-outfit">Individual Insights</h3>
                         </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
                             {personalDetails.map((detail, i) => (
-                                <div key={i} style={{ display: 'flex', gap: '1.2rem', alignItems: 'flex-start' }}>
-                                    <div style={{ color: 'var(--primary)', marginTop: '2px' }}>{detail.icon}</div>
-                                    <div>
-                                        <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.2rem' }}>{detail.label}</p>
-                                        <p style={{ fontSize: '1rem', color: 'var(--text-main)' }}>{detail.value}</p>
+                                <div key={i} className="space-y-3 group">
+                                    <div className="text-primary-light group-hover:scale-110 transition-transform duration-300 w-fit">{detail.icon}</div>
+                                    <div className="space-y-1">
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-[#64748b]">{detail.label}</p>
+                                        <p className="text-sm font-bold text-white/80 group-hover:text-white transition-colors">{detail.value}</p>
                                     </div>
                                 </div>
                             ))}
@@ -99,6 +101,9 @@ const Info = () => {
 
                 </div>
             </div>
+            
+            {/* Background elements */}
+            <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary-dark/5 blur-[120px] -z-10"></div>
         </section>
     );
 };
