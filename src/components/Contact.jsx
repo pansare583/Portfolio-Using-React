@@ -79,16 +79,16 @@ const Contact = () => {
                   target="_blank"
                   rel="noreferrer"
                   whileHover={{ x: 10 }}
-                  className="flex items-center gap-6 p-6 rounded-[2rem] bg-white dark:bg-navy-900 border border-navy-100 dark:border-navy-800 hover:border-accent-light dark:hover:border-accent-light hover:shadow-xl hover:shadow-navy-900/5 transition-all group"
+                  className="flex items-center gap-4 md:gap-6 p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] bg-white dark:bg-navy-900 border border-navy-100 dark:border-navy-800 hover:border-accent-light dark:hover:border-accent-light hover:shadow-xl hover:shadow-navy-900/5 transition-all group"
                 >
-                  <div className={`p-4 rounded-2xl ${link.color} transition-transform group-hover:scale-110 shadow-sm`}>
+                  <div className={`p-3 md:p-4 rounded-xl md:rounded-2xl ${link.color} transition-transform group-hover:scale-110 shadow-sm`}>
                     {link.icon}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[10px] font-bold text-navy-400 dark:text-navy-500 uppercase tracking-[0.2em] mb-1">{link.label}</p>
-                    <p className="text-navy-900 dark:text-white font-bold text-lg">{link.value}</p>
+                    <p className="text-navy-900 dark:text-white font-bold text-base md:text-lg truncate">{link.value}</p>
                   </div>
-                  <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block">
                     <ArrowRight size={20} className="text-accent-light" />
                   </div>
                 </motion.a>

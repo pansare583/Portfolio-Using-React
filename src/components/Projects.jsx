@@ -73,9 +73,9 @@ const Projects = () => {
                 </p>
                 
                 <div className="mt-auto">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 md:gap-3">
                     {project.tech.map((t, idx) => (
-                      <span key={idx} className="px-4 py-1.5 bg-navy-50 dark:bg-navy-950/40 text-navy-600 dark:text-navy-300 text-xs font-bold uppercase tracking-wider rounded-lg border border-navy-100 dark:border-navy-800">
+                      <span key={idx} className="px-3 md:px-4 py-1 md:py-1.5 bg-navy-50 dark:bg-navy-950/40 text-navy-600 dark:text-navy-300 text-[10px] md:text-xs font-bold uppercase tracking-wider rounded-lg border border-navy-100 dark:border-navy-800 whitespace-nowrap">
                         {t}
                       </span>
                     ))}

@@ -9,7 +9,7 @@ const Hero = () => {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
           
           {/* Left Content */}
-          <div className="flex-1 text-left">
+          <div className="flex-1 text-center lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -22,31 +22,35 @@ const Hero = () => {
               <h3 className="text-xl md:text-2xl font-semibold text-navy-800 dark:text-navy-100 mb-6">
                 Software Engineer Trainee Intern | Full Stack Developer
               </h3>
-              <p className="text-lg md:text-xl text-navy-600 dark:text-navy-400 mb-10 max-w-xl leading-relaxed">
+              <p className="text-lg md:text-xl text-navy-600 dark:text-navy-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
                 Building robust, scalable applications with a focus on clean code and exceptional user experience.
               </p>
               
-              <div className="flex flex-wrap justify-start gap-4">
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 <a 
                   href="/Priti_CV.pdf" 
                   download 
-                  className="px-8 py-4 bg-navy-950 dark:bg-accent-light hover:bg-navy-800 dark:hover:bg-accent-dark text-white font-bold rounded-xl transition-all flex items-center gap-2 shadow-xl shadow-navy-950/20 dark:shadow-accent-light/10"
+                  className="w-full sm:w-auto px-8 py-4 bg-navy-950 dark:bg-accent-light hover:bg-navy-800 dark:hover:bg-accent-dark text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-xl shadow-navy-950/20 dark:shadow-accent-light/10"
                 >
                   <Download size={20} />
                   Download Resume
                 </a>
-                <a 
-                  href="mailto:pansarepriti09@gmail.com" 
-                  className="px-4 py-4 bg-white dark:bg-transparent border-2 border-navy-100 dark:border-navy-800 hover:border-accent-light dark:hover:border-accent-light text-navy-700 dark:text-navy-300 hover:text-accent-light dark:hover:text-accent-light font-bold rounded-xl transition-all flex items-center gap-2"
-                >
-                  <Mail size={20} />
-                </a>
-                <a 
-                  href="tel:+919307897906" 
-                  className="px-4 py-4 bg-white dark:bg-transparent border-2 border-navy-100 dark:border-navy-800 hover:border-accent-light dark:hover:border-accent-light text-navy-700 dark:text-navy-300 hover:text-accent-light dark:hover:text-accent-light font-bold rounded-xl transition-all flex items-center gap-2"
-                >
-                  <Phone size={20} />
-                </a>
+                <div className="flex items-center gap-4 w-full sm:w-auto justify-center">
+                  <a 
+                    href="mailto:pansarepriti09@gmail.com" 
+                    className="flex-1 sm:flex-none px-6 py-4 bg-white dark:bg-transparent border-2 border-navy-100 dark:border-navy-800 hover:border-accent-light dark:hover:border-accent-light text-navy-700 dark:text-navy-300 hover:text-accent-light dark:hover:text-accent-light font-bold rounded-xl transition-all flex items-center justify-center gap-2"
+                    title="Send Email"
+                  >
+                    <Mail size={20} />
+                  </a>
+                  <a 
+                    href="tel:+919307897906" 
+                    className="flex-1 sm:flex-none px-6 py-4 bg-white dark:bg-transparent border-2 border-navy-100 dark:border-navy-800 hover:border-accent-light dark:hover:border-accent-light text-navy-700 dark:text-navy-300 hover:text-accent-light dark:hover:text-accent-light font-bold rounded-xl transition-all flex items-center justify-center gap-2"
+                    title="Call Now"
+                  >
+                    <Phone size={20} />
+                  </a>
+                </div>
               </div>
             </motion.div>
           </div>

@@ -43,10 +43,10 @@ const Experience = () => {
               viewport={{ once: true }}
               className="relative flex flex-col md:flex-row items-center"
             >
-              {/* Timeline Dot */}
-              <div className="absolute left-0 md:left-1/2 w-5 h-5 bg-accent-light rounded-full border-4 border-white dark:border-navy-950 shadow-lg -translate-x-[9px] md:-translate-x-1/2 z-10 hidden md:block transition-colors"></div>
+              {/* Timeline Dot - Now always visible */}
+              <div className="absolute left-0 md:left-1/2 w-5 h-5 bg-accent-light rounded-full border-4 border-white dark:border-navy-950 shadow-lg -translate-x-[9px] md:-translate-x-1/2 z-10 transition-colors"></div>
               
-              <div className="w-full md:w-1/2 md:pr-16 md:text-right mb-8 md:mb-0">
+              <div className="w-full md:w-1/2 md:pr-16 md:text-right mb-8 md:mb-0 pl-8 md:pl-0">
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-navy-50 dark:bg-navy-900 text-accent-light font-bold text-xs uppercase tracking-wider rounded-lg mb-4">
                   <Calendar size={14} />
                   {exp.duration}
@@ -62,11 +62,11 @@ const Experience = () => {
                 </p>
               </div>
 
-              <div className="w-full md:w-1/2 md:pl-16 transition-colors">
+              <div className="w-full md:w-1/2 md:pl-16 pl-8 transition-colors">
                 <div className="bg-navy-50/50 dark:bg-navy-900/50 p-8 rounded-[2rem] border border-navy-100 dark:border-navy-800 hover:border-accent-light/30 transition-all hover:bg-white dark:hover:bg-navy-900 hover:shadow-xl hover:shadow-navy-900/5">
                   <ul className="space-y-4">
                     {exp.description.map((item, idx) => (
-                      <li key={idx} className="flex items-start text-navy-600 dark:text-navy-400 leading-relaxed">
+                      <li key={idx} className="flex items-start text-navy-600 dark:text-navy-400 leading-relaxed text-sm md:text-base">
                         <span className="text-accent-light mr-3 mt-1.5 font-bold">»</span>
                         <span>{item}</span>
                       </li>
