@@ -1,101 +1,136 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Menu, X } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const Navbar = () => {
-    const [scrolled, setScrolled] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const Navbar = ({ isDarkMode, toggleTheme }) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      
+      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'contact'];
+      const scrollPosition = window.scrollY + 100;
 
-    const navLinks = [
-        { name: 'Home', href: '#home' },
-        { name: 'About', href: '#about' },
-        { name: 'Training', href: '#education' },
-        { name: 'Skills', href: '#skills' },
-        { name: 'Projects', href: '#projects' },
-        { name: 'Contact', href: '#contact' },
-    ];
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const offsetTop = element.offsetTop;
+          const height = element.offsetHeight;
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + height) {
+            setActiveSection(section);
+          }
+        }
+      }
+    };
 
-    return (
-        <nav className={`fixed top-0 left-0 right-0 z-[1000] px-6 lg:px-8 transition-all duration-500 py-6 ${
-            scrolled ? 'bg-navy-darkest/60 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent'
-        }`}>
-            <div className="max-w-7xl mx-auto flex items-center justify-between">
-                {/* Branding */}
-                <motion.a 
-                    href="#home" 
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="text-2xl font-bold font-outfit"
-                >
-                    Priti<span className="gradient-text">.Dev</span>
-                </motion.a>
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-                {/* Desktop Nav Links */}
-                <div className="hidden md:flex items-center gap-10">
-                    <div className="flex items-center gap-8">
-                        {navLinks.map((link) => (
-                            <a 
-                                key={link.name} 
-                                href={link.href} 
-                                className="relative text-sm font-semibold text-[#94a3b8] hover:text-white transition-colors duration-300 group"
-                            >
-                                {link.name}
-                                <span className="absolute bottom-[-6px] left-0 w-0 h-[2px] bg-gradient-to-r from-primary-dark to-secondary-light transition-all duration-300 group-hover:w-full"></span>
-                            </a>
-                        ))}
-                    </div>
-                    
-                    <div className="w-[1px] h-6 bg-white/10"></div>
-                    
-                    <div className="flex items-center gap-5">
-                        <a href="https://github.com/pansare583" target="_blank" rel="noreferrer" className="text-[#94a3b8] hover:text-white hover:scale-110 transition-all duration-300">
-                            <Github size={20} />
-                        </a>
-                        <a href="https://www.linkedin.com/in/priti-pansare-382a2926a/" target="_blank" rel="noreferrer" className="text-[#94a3b8] hover:text-white hover:scale-110 transition-all duration-300">
-                            <Linkedin size={20} />
-                        </a>
-                    </div>
-                </div>
+  const navLinks = [
+    { name: 'Home', href: '#home', id: 'home' },
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
+    { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Contact', href: '#contact', id: 'contact' },
+  ];
 
-                {/* Mobile Menu Button */}
-                <button 
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="md:hidden text-white/70 hover:text-white transition-colors"
-                >
-                    {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-                </button>
-            </div>
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      scrolled 
+        ? 'bg-white dark:bg-navy-950 shadow-md py-3' 
+        : 'bg-white/80 dark:bg-navy-950/80 backdrop-blur-md py-5'
+    }`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex items-center justify-between">
+          <a href="#home" className="text-2xl font-bold font-display text-navy-900 dark:text-white group">
+            Priti<span className="text-accent-light group-hover:text-accent-dark transition-colors">Pansare</span>
+          </a>
 
-            {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {mobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="absolute top-full left-0 right-0 bg-navy-deep border-b border-white/5 py-8 md:hidden px-8 flex flex-col gap-6"
-                    >
-                        {navLinks.map((link) => (
-                            <a 
-                                key={link.name} 
-                                href={link.href} 
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="text-xl font-bold text-white/70 hover:text-white transition-colors"
-                            >
-                                {link.name}
-                            </a>
-                        ))}
-                    </motion.div>
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`text-sm font-semibold transition-colors relative py-1 ${
+                  activeSection === link.id 
+                  ? 'text-accent-light' 
+                  : 'text-navy-600 dark:text-navy-300 hover:text-accent-light dark:hover:text-accent-light'
+                }`}
+              >
+                {link.name}
+                {activeSection === link.id && (
+                  <motion.div
+                    layoutId="activeNav"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent-light"
+                  />
                 )}
-            </AnimatePresence>
-        </nav>
-    );
+              </a>
+            ))}
+
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-xl bg-navy-50 dark:bg-navy-900 text-navy-900 dark:text-accent-light hover:bg-navy-100 dark:hover:bg-navy-800 transition-all"
+              aria-label="Toggle Theme"
+            >
+              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </div>
+
+          {/* Mobile Right Icons */}
+          <div className="flex items-center space-x-4 md:hidden">
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg bg-navy-50 dark:bg-navy-900 text-navy-900 dark:text-accent-light"
+            >
+              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-navy-900 dark:text-white focus:outline-none"
+            >
+              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-white dark:bg-navy-950 border-t border-navy-100 dark:border-navy-800 overflow-hidden"
+          >
+            <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col space-y-4">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`text-lg font-semibold ${
+                    activeSection === link.id 
+                      ? 'text-accent-light' 
+                      : 'text-navy-600 dark:text-navy-300'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
 };
 
 export default Navbar;

@@ -33,10 +33,10 @@ const ScrollToTop = () => {
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.8, y: 20 }}
                     onClick={scrollToTop}
-                    className="fixed bottom-10 right-10 z-[2000] p-4 glass group bg-primary-dark/80 backdrop-blur-xl border-primary-light/20 shadow-[0_0_30px_rgba(99,102,241,0.2)] hover:scale-110 active:scale-90 transition-transform"
+                    className="fixed bottom-8 right-8 z-50 p-4 bg-accent-light text-white rounded-full shadow-lg hover:bg-accent-dark transition-all transform hover:-translate-y-1 active:scale-95"
                     aria-label="Scroll to top"
                 >
-                    <ArrowUp size={24} className="text-white group-hover:-translate-y-1 transition-transform" />
+                    <ArrowUp size={24} />
                 </motion.button>
             )}
         </AnimatePresence>

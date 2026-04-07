@@ -1,132 +1,69 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --primary: #6366f1;
-  --secondary: #a855f7;
+  --background: #ffffff;
 }
 
-/* Glassmorphism Classes for both local and CDN usage */
-.glass {
-  background: rgba(15, 23, 42, 0.4) !important;
-  backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 1.5rem !important;
+@theme {
+  --color-accent-light: #3b82f6;
+  --color-accent-dark: #2563eb;
+  --color-navy-50: #f8fafc;
+  --color-navy-100: #f1f5f9;
+  --color-navy-200: #e2e8f0;
+  --color-navy-300: #cbd5e1;
+  --color-navy-400: #94a3b8;
+  --color-navy-500: #64748b;
+  --color-navy-600: #475569;
+  --color-navy-700: #334155;
+  --color-navy-800: #1e293b;
+  --color-navy-900: #0f172a;
+  --color-navy-950: #020617;
+  
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui;
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-manrope: "Manrope", "Inter", sans-serif;
 }
 
-.gradient-text {
-  background: linear-gradient(to right, #818cf8, #c084fc) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-.btn-primary {
-  background: linear-gradient(to right, #6366f1, #a855f7) !important;
-  color: white !important;
-  padding: 1rem 2rem !important;
-  border-radius: 1rem !important;
-  font-weight: 700 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.5rem !important;
-  transition: all 0.3s ease !important;
-}
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: white !important;
-  padding: 1rem 2rem !important;
-  border-radius: 1rem !important;
-  font-weight: 700 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.5rem !important;
-  transition: all 0.3s ease !important;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #020617;
-  color: #f8fafc;
-  overflow-x: hidden;
   font-family: 'Inter', sans-serif;
-  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.section-container {
-  max-width: 1280px !important;
-  margin: 0 auto !important;
-  padding: 0 1.5rem !important;
-  width: 100% !important;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-@media (min-width: 1024px) {
-  .section-container {
-      padding: 0 5rem !important;
-  }
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
 }
 
-.app-container {
-  display: block !important;
-  width: 100% !important;
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
 }
 
-main {
-  width: 100% !important;
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
-section {
-  width: 100% !important;
-  padding: 6rem 0 !important;
-  position: relative;
-  display: flex !important;
-  flex-direction: column !important;
+/* Glass effect for light mode */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.5);
 }
 
-@media (max-width: 768px) {
-  section {
-      padding: 4rem 0 !important;
-      text-align: center !important;
-  }
-  .section-container {
-    padding: 0 1rem !important;
-  }
-  .grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 3rem !important;
-  }
-  h1 {
-    font-size: 3rem !important;
-    line-height: 1.1 !important;
-  }
-  h2 {
-    font-size: 2.2rem !important;
-  }
-  p {
-    font-size: 1rem !important;
-  }
-  .flex {
-     justify-content: center !important;
-  }
-}
-
-/* Better Alignment for Grid and Flex items */
-.flex-center {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.grid-cols-center {
-  display: grid;
-  place-items: center;
-}
-
-/* Ensure images don't break layout */
-img {
-  max-width: 100%;
-  height: auto;
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

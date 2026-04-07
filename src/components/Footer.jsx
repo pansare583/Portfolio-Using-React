@@ -1,62 +1,30 @@
 import React from 'react';
-import { Github, Linkedin, Heart, Mail, Phone, MapPin } from 'lucide-react';
+import { Heart } from 'lucide-react';
 
 const Footer = () => {
+    const currentYear = new Date().getFullYear();
+
     return (
-        <footer className="relative bg-navy-darkest pt-20 pb-10 border-t border-white/5">
-            <div className="section-container">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-                    
-                    {/* Brand Section */}
-                    <div className="md:col-span-2 space-y-6">
-                        <a href="#home" className="text-2xl font-bold font-outfit">
-                            Priti<span className="gradient-text">.Dev</span>
-                        </a>
-                        <p className="text-[#94a3b8] text-lg max-w-sm leading-relaxed">
-                            Creating modern, user-centric web applications with a focus on clean design and robust backend architectures.
+        <footer className="py-12 bg-white dark:bg-navy-950 border-t border-navy-100 dark:border-navy-800 transition-colors duration-300">
+            <div className="max-w-6xl mx-auto px-6">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <p className="text-2xl font-bold font-display text-navy-950 dark:text-white">
+                            Priti<span className="text-accent-light">Pansare</span>
                         </p>
-                        <div className="flex gap-5">
-                            <a href="https://github.com/pansare583" target="_blank" rel="noreferrer" className="text-[#64748b] hover:text-white transition-colors">
-                                <Github size={24} />
-                            </a>
-                            <a href="https://www.linkedin.com/in/priti-pansare-382a2926a/" target="_blank" rel="noreferrer" className="text-[#64748b] hover:text-white transition-colors">
-                                <Linkedin size={24} />
-                            </a>
+                        <p className="text-navy-500 dark:text-navy-400 text-sm mt-2">
+                            Building the future, one line of code at a time.
+                        </p>
+                    </div>
+
+                    <div className="flex flex-col items-center md:items-end gap-2">
+                        <div className="flex items-center gap-2 text-navy-600 dark:text-navy-300 font-medium">
+                            Designed & Developed with <Heart size={16} className="text-red-500 fill-red-500" /> by Priti
                         </div>
+                        <p className="text-navy-400 dark:text-navy-500 text-xs">
+                            © {currentYear} All rights reserved.
+                        </p>
                     </div>
-
-                    {/* Quick Links */}
-                    <div className="space-y-6">
-                        <h4 className="text-white font-bold text-lg uppercase tracking-widest">Navigation</h4>
-                        <ul className="space-y-4 text-[#94a3b8]">
-                            <li><a href="#home" className="hover:text-primary-light transition-colors">Home</a></li>
-                            <li><a href="#about" className="hover:text-primary-light transition-colors">About</a></li>
-                            <li><a href="#skills" className="hover:text-primary-light transition-colors">Skills</a></li>
-                            <li><a href="#projects" className="hover:text-primary-light transition-colors">Projects</a></li>
-                        </ul>
-                    </div>
-
-                    {/* Contact Info */}
-                    <div className="space-y-6">
-                        <h4 className="text-white font-bold text-lg uppercase tracking-widest">Connect</h4>
-                        <ul className="space-y-4 text-[#94a3b8]">
-                            <li className="flex items-center gap-3"><Mail size={16} /> pansarepriti09@gmail.com</li>
-                            <li className="flex items-center gap-3"><Phone size={16} /> +91-9307897906</li>
-                            <li className="flex items-center gap-3"><MapPin size={16} /> Pune, MH</li>
-                        </ul>
-                    </div>
-
-                </div>
-
-                {/* Bottom Bar */}
-                <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <p className="text-[#64748b] text-sm">
-                        &copy; {new Date().getFullYear()} <span className="text-white font-semibold">Priti Pansare</span>. 
-                        Indira College, Pune.
-                    </p>
-                    <p className="text-[#64748b] text-sm flex items-center gap-2">
-                        Designed & Built with <Heart size={14} className="text-red-500 fill-red-500" /> by Priti
-                    </p>
                 </div>
             </div>
         </footer>

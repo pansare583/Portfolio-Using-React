@@ -7,26 +7,30 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          light: '#a855f7',
-          dark: '#6366f1',
-        },
-        secondary: {
-          light: '#ec4899',
-          dark: '#06b6d4',
+        background: '#ffffff',
+        accent: {
+          light: '#3b82f6', // soft blue
+          dark: '#2563eb',  // primary blue
         },
         navy: {
-          darkest: '#020617',
-          deep: '#0f172a',
+          50: '#f8fafc',
+          100: '#f1f5f9',
+          200: '#e2e8f0',
+          300: '#cbd5e1',
+          400: '#94a3b8',
+          500: '#64748b',
+          600: '#475569',
+          700: '#334155',
+          800: '#1e293b',
+          900: '#0f172a',
+          950: '#020617',
         }
       },
-      borderRadius: {
-        '2xl': '16px',
-        '3xl': '24px',
-      },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        outfit: ['Outfit', 'sans-serif'],
+        sans: ['Inter', 'Poppins', 'sans-serif'],
+        display: ['Poppins', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
+        manrope: ['Manrope', 'sans-serif'],
       }
     },
   },
